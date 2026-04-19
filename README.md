@@ -1,6 +1,128 @@
-# Getting Started with Create React App
+# 🧩 Drag-and-Drop Page Builder
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+🔗 **Live Demo:** https://mellow-froyo-9cf6fb.netlify.app/
+
+---
+
+## 📌 Project Overview
+
+This project is a **dynamic drag-and-drop page builder** built using React.
+It allows users to create and customize a personal content page using different types of blocks such as text, images, headers, and markdown.
+
+The application focuses on **interactivity, usability, and clean UI/UX design**, simulating a simplified version of tools like Notion or Wix.
+
+---
+
+## 🚀 Features
+
+* 🧱 Multiple content blocks (Text, Image, Header, Markdown)
+* 🔄 Drag-and-drop reordering of blocks
+* ✏️ Real-time content editing
+* 👀 Edit and Preview mode
+* 💾 Persistent data using localStorage
+* 🎨 Clean and responsive UI
+
+---
+
+## 🎨 UI/UX Design Choices
+
+* Minimal and intuitive interface for better usability
+* Sidebar palette for easy block addition
+* Card-based layout for visual separation
+* Hover effects and smooth transitions
+* Placeholder text for better user guidance
+* Preview mode to simulate a real webpage
+
+---
+
+## 🧩 Component Design
+
+The application follows a **modular component-based architecture**:
+
+### Layout Components
+
+* `Palette` → Sidebar for adding blocks
+* `Canvas` → Main working area
+* `BlockWrapper` → Handles rendering and drag logic
+
+### Block Components
+
+* `TextBlock`
+* `ImageBlock`
+* `HeaderBlock`
+* `MarkdownBlock`
+
+Each block:
+
+* Receives props (`data`, `update`, `mode`)
+* Handles its own configuration
+* Supports both edit and preview modes
+
+---
+
+## 🧠 State Management Strategy
+
+State is managed using **React Context API**.
+
+* A global `PageContext` stores all blocks
+* Each block contains:
+
+  * `id`
+  * `type`
+  * `data`
+
+### Operations handled:
+
+* Add block
+* Update block content
+* Delete block
+* Reorder blocks (drag-and-drop)
+
+This ensures a **centralized and scalable state management system**.
+
+---
+
+## 🔄 Drag and Drop Implementation
+
+Drag-and-drop functionality is implemented using:
+
+* `@dnd-kit/core`
+* `@dnd-kit/sortable`
+
+Features:
+
+* Smooth vertical reordering
+* Unique IDs for each block
+* Real-time UI updates on drag
+
+---
+
+## 💾 Persistence
+
+Data persistence is handled using **localStorage**:
+
+* Blocks are saved automatically on every update
+* Data is loaded when the app initializes
+* Ensures user data is retained across sessions
+
+---
+
+## 🛠️ Technologies Used
+
+* React.js
+* JavaScript (ES6+)
+* Bootstrap (UI styling)
+* @dnd-kit (drag-and-drop)
+* React Markdown
+* localStorage API
+
+---
+
+## 📂 Getting Started
+
+This project was bootstrapped with Create React App.
+
+---
 
 ## Available Scripts
 
@@ -8,63 +130,59 @@ In the project directory, you can run:
 
 ### `npm start`
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+Runs the app in development mode.
+Open http://localhost:3000 to view it in your browser.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
-
-### `npm test`
-
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+---
 
 ### `npm run build`
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+Builds the app for production to the `build` folder.
+Optimizes the app for best performance.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+---
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+### `npm test`
+
+Launches the test runner.
+
+---
 
 ### `npm run eject`
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+⚠️ This is a one-way operation.
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+---
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## 📦 Deployment
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+The app is deployed using Netlify:
 
-## Learn More
+🔗 https://mellow-froyo-9cf6fb.netlify.app/
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+---
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## 🎯 Conclusion
 
-### Code Splitting
+This project demonstrates:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+* Component-based architecture in React
+* Effective state management using Context API
+* Drag-and-drop UI interactions
+* Persistent data handling
+* Clean and intuitive UI/UX design
 
-### Analyzing the Bundle Size
+---
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+## 🚀 Future Improvements
 
-### Making a Progressive Web App
+* Export page as HTML
+* Backend integration (save user pages)
+* Authentication system
+* More block types (video, code, embeds)
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+---
 
-### Advanced Configuration
+## 👩‍💻 Author
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Developed by **Paridhi Goel**
