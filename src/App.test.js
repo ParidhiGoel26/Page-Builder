@@ -1,8 +1,13 @@
-import { render, screen } from '@testing-library/react';
-import App from './App';
+import { render, screen } from "@testing-library/react";
+import App from "./App";
+import { PageProvider } from "./context/PageContext";
 
-test('renders learn react link', () => {
-  render(<App />);
-  const linkElement = screen.getByText(/learn react/i);
-  expect(linkElement).toBeInTheDocument();
+test("renders page builder shell", () => {
+  render(
+    <PageProvider>
+      <App />
+    </PageProvider>
+  );
+  expect(screen.getByText("Page Builder")).toBeInTheDocument();
+  expect(screen.getByText("Your page")).toBeInTheDocument();
 });
